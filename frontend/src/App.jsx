@@ -14,6 +14,8 @@ import NearbyClinics from "./pages/NearbyClinics";
 import Appointments from "./pages/Appointments";
 import Messages from "./pages/Messages";
 import AIAssistant from "./pages/AIAssistant";
+import Analytics from "./pages/Analytics";
+import SettingsPage from "./pages/Settings";
 import "./index.css";
 
 const PATIENTS_API = "http://localhost:5000/api/patients";
@@ -173,6 +175,10 @@ export default function App() {
 
           {activePage === "AI Assistant" && <AIAssistant />}
 
+          {activePage === "Analytics" && <Analytics />}
+
+          {activePage === "Settings" && <SettingsPage />}
+
           {![
             "Dashboard",
             "Referrals",
@@ -180,7 +186,9 @@ export default function App() {
             "Nearby Clinics",
             "Appointments",
             "Messages",
-            "AI Assistant"
+            "AI Assistant",
+            "Analytics",
+            "Settings"
           ].includes(activePage) && (
             <ComingSoon page={activePage} />
           )}
